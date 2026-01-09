@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  bot:
+    build: ./bmk32bot
+    container_name: telegram_bot
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+    volumes:
+      - ./bmk32bot/credentials:/app/credentials
+    depends_on:
+      - database
+    networks:
+      - bot-network
+
+  database:
+    build: ./database
+    container_name: postgres_db
+    environment:
+      - POSTGRES_DB=telegram_bot
+      - POSTGRES_USER=bot_user
+      - POSTGRES_PASSWORD=bot_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - bot-network
+
+  wekan:
+  
+
+volumes:
+  postgres_data:
+
+networks:
+  bot-network:
+    driver: bridge
