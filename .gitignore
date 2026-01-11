@@ -1,2 +1,26 @@
+# Environment variables
 .env
+.env.docker
+
+# Credentials
 bmk32bot/credentials/
+
+# Python
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Docker
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -9,6 +9,14 @@
 3. На команду /ping отвечает "pong"
 4. Логирует chat_id, user_id, message_id, text
 
+## База данных
+
+Основные таблицы:
+- `messages` - журнал входящих сообщений
+- `wekan_cards_state` - состояние карточек Wekan для синхронизации и уведомлений
+- `tasks_state` - универсальный слепок задач из разных источников (Wekan/Jira/…)
+- `sync_cursors` - курсоры инкрементальной синхронизации
+
 ## Установка зависимостей
 
 ```bash
@@ -61,4 +69,3 @@ docker compose up --build
 ```bash
 docker compose down
 ```
-
